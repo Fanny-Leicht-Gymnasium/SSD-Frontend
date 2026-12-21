@@ -58,6 +58,14 @@
         "phonenumberexample":"+49....",
         "class": "Klasse",
         "password": "Passwort",
+        "forgotPassword": "Passwort vergessen?",
+        "passwordReset": "Passwort zurücksetzen",
+        "passwordResetInstructions": "Frage deine Administrator das er dir einen Rückset code erstellt. Dann gib deinen Benutzernamen und den erhaltenen Telefoncodewörter ein oder öffne den erhaltenen Link zum Zurücksetzen.",
+        "phoneCode": "Telefoncode",
+        "phoneCodeWord": "Code-Wort {value}",
+        "newPassword": "Neues Passwort",
+        "confirmPassword": "Passwort bestätigen",
+        "passwordResetSuccess": "Dein Passwort wurde zurückgesetzt. Du kannst dich jetzt anmelden.",
         "role":{
             "user":"Benutzer",
             "admin":"Admin",
@@ -126,6 +134,10 @@
         "error": "Fehler",
         "users": "Benutzer",
         "users-list": "Benutzer Liste",
+        "reset-user-password": "Passwort zurücksetzen",
+        "password-reset-sending": "Rücksetz-Anruf wird gesendet…",
+        "password-reset-sent": "Rücksetz-Anruf wurde gesendet.",
+        "password-reset-failed": "Rücksetz-Anruf konnte nicht gesendet werden",
         "edit": {
             "user": "Benutzer Bearbeiten"
         }

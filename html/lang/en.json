@@ -58,6 +58,14 @@
         "phonenumberexample":"+49....",
         "class": "Class",
         "password": "Password",
+        "forgotPassword": "Forgot password?",
+        "passwordReset": "Reset password",
+        "passwordResetInstructions": "Enter your username and the phone code you received, or open the reset link you were given.",
+        "phoneCode": "Phone code",
+        "phoneCodeWord": "Word {value}",
+        "newPassword": "New password",
+        "confirmPassword": "Confirm password",
+        "passwordResetSuccess": "Your password was reset. You can now sign in.",
         "role": {
             "user": "User",
             "admin": "Admin",
@@ -126,6 +134,10 @@
         "error": "Error",
         "users": "Users",
         "users-list": "User List",
+        "reset-user-password": "Reset password",
+        "password-reset-sending": "Sending reset call…",
+        "password-reset-sent": "Reset call sent.",
+        "password-reset-failed": "Could not send reset call",
         "edit": {
             "user": "Edit User"
         }

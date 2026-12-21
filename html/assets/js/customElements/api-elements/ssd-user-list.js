@@ -28,6 +28,7 @@ class UserList extends APIElement {
               <ssd-intra-user
                 data="${escapeHtml(JSON.stringify(user))}"
                 edit
+                reset-password
               ></ssd-intra-user>
             </div>
           `).join('')}
