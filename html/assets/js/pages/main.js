@@ -199,7 +199,7 @@ document.addEventListener('click', (e) => {
   }
   showUpdateMessage();
   updateSettingsToDOM(getStoredSettings());
-  setLanguage(getStoredSetting('html-lang') || 'en');
+  setLanguage(getStoredSetting('html-lang'));
   fetchSettings();
   const me = await getUserMe();
   localStorage.setItem("me", JSON.stringify(me));

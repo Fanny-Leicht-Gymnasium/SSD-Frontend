@@ -1,5 +1,5 @@
 import { APIElement } from '../api-element.js';
-import { getUserUserid } from '../../api/api.generated.js';
+import { getUserUserid, getUserUseridPassword_Reset } from '../../api/api.generated.js';
 import { escapeHtml } from '../../util.js';
 import {
   readCachedData,
@@ -77,6 +77,20 @@ class UserViewer extends APIElement {
         <ssd-icon name="edit"></ssd-icon>
       </button>
     ` : '';
+    const resetPasswordButton = this.hasAttribute('reset-password') ? /*html*/`
+      <button type="button" class="reset-user-password">
+        <x-trans>setting.reset-user-password</x-trans>
+      </button>
+    ` : '';
+    const userActions = editButton || resetPasswordButton ? /*html*/`
+      <div class="user-actions">
+        ${resetPasswordButton}
+        ${editButton}
+      </div>
+    ` : '';
+    const resetPasswordStatus = resetPasswordButton
+      ? '<span class="user-password-reset-status" role="status" aria-live="polite"></span>'
+      : '';
 
     return /*html*/`
       <div class="user-viewer">
@@ -86,7 +100,7 @@ class UserViewer extends APIElement {
           <h2>
             ${escapeHtml(user?.name || user?.username || 'Unknown')}
           </h2>
-          ${editButton}
+          ${userActions}
         </div>
 
         <div class="user-fields">
@@ -102,6 +116,7 @@ class UserViewer extends APIElement {
             </div>
           `).join('')}
         </div>
+        ${resetPasswordStatus}
       </div>
     `;
   }
@@ -114,6 +129,29 @@ class UserViewer extends APIElement {
         detail: { userId: this.getUserById() }
       }));
     });
+
+    this.container.querySelector('.reset-user-password')?.addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      const status = this.container.querySelector('.user-password-reset-status');
+      button.disabled = true;
+      this.setPasswordResetStatus(status, 'setting.password-reset-sending');
+
+      try {
+        await getUserUseridPassword_Reset(this.getUserById());
+        this.setPasswordResetStatus(status, 'setting.password-reset-sent');
+      } catch (error) {
+        this.setPasswordResetStatus(status, 'setting.password-reset-failed', error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  setPasswordResetStatus(status, key, error) {
+    status.innerHTML = `<x-trans>${key}</x-trans>`;
+    if (error) {
+      status.append(document.createTextNode(`: ${error.message}`));
+    }
   }
 
   getUserById() {

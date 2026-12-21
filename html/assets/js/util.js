@@ -107,6 +107,18 @@ export async function fetchSettings() {
   const settings = await getUserMeSetting();
   localStorage.setItem("settings", JSON.stringify(settings));
   updateSettingsToDOM(settings);
+  if (settings?.['html-lang']) {
+    window.dispatchEvent(
+      new CustomEvent('setting-changed', {
+        detail: {
+          key: 'html-lang',
+          value: settings['html-lang'],
+          settings
+        }
+      })
+    );
+  }
+  return settings;
 }
 
 export function updateSettingsToDOM(settings) {

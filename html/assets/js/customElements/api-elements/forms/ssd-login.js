@@ -20,6 +20,7 @@ class SSDLogin extends FormAPIElement {
       <div class="field" input-label="Password" trans-lable="user.password" trans-placeholder="user.password">
       <input type="password" id="password" placeholder="Password" required>
       </div>
+      <a href="/password-reset/"><x-trans>user.forgotPassword</x-trans></a>
     `;
 
         // submit button handled by base class (submittext attribute)
