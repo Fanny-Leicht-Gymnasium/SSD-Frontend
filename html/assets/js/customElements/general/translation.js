@@ -34,8 +34,30 @@ const translationsCache = new Map();
 // Cache for ongoing fetch requests
 const translationsLoading = new Map();
 
-// Global default language
-let globalLanguage = getStoredSetting('html-lang') || navigator.language.split('-')[0] || "de";
+const supportedLanguages = new Set(['en', 'de']);
+
+function getBrowserLocales() {
+  if (Array.isArray(navigator.languages) && navigator.languages.length) {
+    return navigator.languages;
+  }
+  return navigator.language ? [navigator.language] : [];
+}
+
+function normalizeLanguage(locale) {
+  if (typeof locale !== 'string') return null;
+
+  const language = locale.trim().toLowerCase().split(/[-_]/)[0];
+  return supportedLanguages.has(language) ? language : null;
+}
+
+function getBrowserLanguage() {
+  return getBrowserLocales()
+    .map(normalizeLanguage)
+    .find(Boolean) || 'de';
+}
+
+// Use a saved language when it is supported; otherwise choose a browser locale.
+let globalLanguage = normalizeLanguage(getStoredSetting('html-lang')) || getBrowserLanguage();
 
 // Load language file with caching
 async function loadLanguage(lang) {
@@ -197,9 +219,9 @@ function buildFallback(key, element) {
 }
 // Global language setter
 export async function setLanguage(lang) {
-  globalLanguage = lang;
+  globalLanguage = normalizeLanguage(lang) || getBrowserLanguage();
 
-  await loadLanguage(lang);
+  await loadLanguage(globalLanguage);
 
   document
     .querySelectorAll('x-translation, x-trans')
