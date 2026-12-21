@@ -60,9 +60,9 @@
         "password": "Password",
         "forgotPassword": "Forgot password?",
         "passwordReset": "Reset password",
-        "passwordResetInstructions": "Enter your username and the phone code you received, or open the reset link you were given.",
+        "passwordResetInstructions": "Ask your administrator to create a reset code for you. Then enter your username and the phone-code words you received, or open the reset link you were given.",
         "phoneCode": "Phone code",
-        "phoneCodeWord": "Word {value}",
+        "phoneCodeWord": "Code word {value}",
         "newPassword": "New password",
         "confirmPassword": "Confirm password",
         "passwordResetSuccess": "Your password was reset. You can now sign in.",
@@ -143,8 +143,8 @@
         }
     },
     "offline_mode": {
-        "Title": "Offline Modus",
-        "data_from": "Zeige Daten von: ",
-        "noCached": "Keine Daten vorhanden."
+        "Title": "Offline Mode",
+        "data_from": "Showing data from: ",
+        "noCached": "No data available."
     }
 }
