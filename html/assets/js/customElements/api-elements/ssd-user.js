@@ -140,18 +140,16 @@ class UserViewer extends APIElement {
         await getUserUseridPassword_Reset(this.getUserById());
         this.setPasswordResetStatus(status, 'setting.password-reset-sent');
       } catch (error) {
-        this.setPasswordResetStatus(status, 'setting.password-reset-failed', error);
+        this.setPasswordResetStatus(status, 'setting.password-reset-failed');
+        this.renderError(error);
       } finally {
         button.disabled = false;
       }
     });
   }
 
-  setPasswordResetStatus(status, key, error) {
+  setPasswordResetStatus(status, key) {
     status.innerHTML = `<x-trans>${key}</x-trans>`;
-    if (error) {
-      status.append(document.createTextNode(`: ${error.message}`));
-    }
   }
 
   getUserById() {
